@@ -1,6 +1,6 @@
 Pertimbangan,Kondisi proyek,Bukti dari P11-P12
 Ketersediaan data,60 daun latih per kelas (sintetis),"F1 pada 10 daun per kelas: SVM 0.95, TL 0.95, CNN dari awal 0.24"
-Sumber daya komputasi,laptop atau Colab CPU; GPU tidak selalu ada,waktu latih SVM 2 detik vs TL fine-tuning 89 detik
+Sumber daya komputasi,laptop atau Colab CPU; GPU tidak selalu ada,waktu latih SVM 2 detik vs TL fine-tuning 104 detik
 Interpretabilitas,petani dan pengepul perlu alasan penurunan mutu,SVM: persen bercak dan jumlah bercak dapat ditunjukkan langsung; CNN: perlu peta oklusi (Langkah 5.3)
 Kinerja pada data uji,pembagian data identik dengan P11,F1 makro SVM 0.983; TL fine-tuning 0.896
 Keputusan (isi oleh kelompok),tuliskan pendekatan yang dipilih,tuliskan alasan dan catat di logbook serta repository
