@@ -1,7 +1,8 @@
 # SIMUTEH
 
 Proyek pengolahan citra daun teh sintetis untuk evaluasi kanal warna,
-histogram, penapisan, praproses, deteksi tepi, dan analisis morfologi bercak.
+histogram, penapisan, praproses, deteksi tepi, analisis morfologi bercak,
+serta klasifikasi mutu daun dengan fitur rekayasa, SVM, dan CNN.
 
 ## Persiapan lingkungan
 
@@ -26,7 +27,7 @@ menghasilkan 60 citra pada
 `data/sintetis/`, lengkap dengan citra bersih, mask daun, mask bercak, dan
 `label.csv`.
 
-Buka notebook secara berurutan di VS Code atau Jupyter:
+Buka notebook sesuai instruksi masing-masing:
 
 1. `notebook/B1_lingkungan.ipynb`
 2. `notebook/B2_citra_warna.ipynb`
@@ -35,12 +36,20 @@ Buka notebook secara berurutan di VS Code atau Jupyter:
 5. `notebook/B5_praproses.ipynb`
 6. `notebook/P5_tepi.ipynb`
 7. `notebook/P6_morfologi.ipynb`
+8. `notebook/Praktikum_P7_Segmentasi_SIMUTEH.ipynb`
+9. `notebook/Praktikum_P9_Fitur_SIMUTEH.ipynb`
+10. `notebook/Praktikum_P10_Geometri_SIMUTEH.ipynb`
+11. `notebook/Praktikum_P11_Klasifikasi_SIMUTEH.ipynb`
+12. `notebook/Praktikum_P12_CNN_SIMUTEH.ipynb`
 
 Notebook mengimpor fungsi bersama dari `src/utils_cv.py`, `src/praproses.py`,
 `src/utils_tepi.py`, dan `src/bercak.py`. Jalankan setiap notebook dengan kernel
-Python 3.12 atau 3.13. Ketujuh notebook di atas telah diverifikasi dengan
-Restart & Run All dari awal sampai akhir tanpa error (nomor eksekusi dimulai
-dari 1), dan hasil analisis disimpan di folder `hasil/`.
+Python 3.12 atau 3.13. B1–B5, P5, dan P6 telah diverifikasi dengan Restart &
+Run All dari awal sampai akhir tanpa error (nomor eksekusi dimulai dari 1),
+dan hasil analisisnya disimpan di folder `hasil/`. Notebook P7 dan P9–P12
+merupakan praktikum lanjutan dengan alur keluaran masing-masing. P11 dan P12
+dirancang untuk Google Colab; P11 membutuhkan scikit-learn, sedangkan P12
+membutuhkan scikit-learn dan TensorFlow yang tercantum di `requirements.txt`.
 
 ### Langkah 5.5: analisis bercak yang dapat dipakai ulang
 
@@ -95,10 +104,32 @@ Hasil P6 meliputi:
 Justifikasi parameter (Tabel 13) ada pada sel markdown terakhir
 `notebook/P6_morfologi.ipynb`.
 
+Hasil P11–P12 tersedia dalam `notebook/Kode_P12_1063.zip`, termasuk
+`hasil/p12_perbandingan.csv`, `hasil/p12_keputusan_pendekatan.csv`, dan model
+transfer learning `hasil/model_tl_p12.keras`. Perbandingan P12 memakai
+pembagian uji yang sama untuk kelima model:
+
+| Model | F1 makro uji | Akurasi uji | F1 makro pada 60 citra P1–P10 |
+|---|---:|---:|---:|
+| SVM fitur rekayasa (P11) | 0,983 | 0,983 | 1,000 |
+| CNN dari awal | 0,167 | 0,333 | 0,167 |
+| CNN + augmentasi | 0,494 | 0,500 | 0,344 |
+| Transfer learning, kepala saja | 0,895 | 0,900 | 0,913 |
+| Transfer learning, fine-tuning | 0,896 | 0,900 | 0,931 |
+
+Pada data uji ini, SVM memiliki F1 makro tertinggi; fine-tuning memberikan
+hasil terbaik di antara model CNN. Waktu latih masing-masing adalah 2,26 detik
+untuk SVM dan 7,13–103,73 detik untuk model CNN. Waktu prediksi SVM juga
+mencakup praproses dan ekstraksi fitur, sedangkan angka CNN hanya inferensi
+pada potongan daun sehingga tidak sebanding langsung. Baris keputusan akhir
+di `p12_keputusan_pendekatan.csv` masih perlu diisi kelompok berdasarkan
+ketersediaan data, komputasi, dan kebutuhan interpretabilitas.
+
 ## Tag rilis
 
 - `v0.2-tepi`: Pertemuan 5 (deteksi tepi, Canny, dan keputusan pemakaian tepi).
 - `v0.3-morfologi`: Pertemuan 6 (morfologi, komponen terhubung, dan `src/bercak.py`).
+- `v0.8-cnn` : Pertemuan 12 (CNN, augmentasi, transfer learning, dan perbandingan dengan SVM P11).
 
 ## Ringkasan hasil evaluasi
 
